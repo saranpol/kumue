@@ -83,7 +83,7 @@
       <a class="btn alt" id="pay590" href="#">สั่งแบบด่วน</a>
     </div>
   </div>
-  <p class="note" id="paynote"></p>
+  <p class="note" id="paynote">จ่ายผ่าน Stripe ด้วยบัตร หรือ PromptPay (สแกน QR จากแอปธนาคาร) · รายการบนบัตรหรือใบเสร็จจะขึ้นชื่อร้านว่า FAFAN</p>
 
   <h2>สั่งยังไง</h2>
   <ol class="steps" id="steps">
@@ -108,7 +108,7 @@
 </div>
 <script>
   // Stripe Payment Links go here once created. Empty = "ส่งเรื่องก่อน จ่ายทีหลัง" through the form.
-  const PAY = { p299: "", p590: "" };
+  const PAY = { p299: "https://buy.stripe.com/fZu5kCdkS52v3mxfsX4ZG00", p590: "https://buy.stripe.com/fZu28q94CbqT7CNeoT4ZG01" };
   const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSckXIKZN0xnbl-nZxvIccCqodIKqpS4eM-tkrh0eAE36nv52Q/viewform";
   const b299 = document.getElementById('pay299'), b590 = document.getElementById('pay590');
   if (PAY.p299 && PAY.p590) {
