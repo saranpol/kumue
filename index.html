@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>คู่มือกู้หน้า ฉบับของคุณ · คลิปการ์ตูนจากเรื่องเสียหน้าของคุณ</title>
-<meta name="description" content="เล่าเรื่องเสียหน้าของคุณ (หรือของเพื่อน) แล้วรับคลิปการ์ตูน 'คู่มือกู้หน้า' ส่วนตัว 1 ชิ้น เป็นของขวัญวันเกิด เปิดในงานแต่ง งานบริษัท หรือเก็บไว้ขำเอง เริ่ม ฿299">
+<meta name="description" content="เล่าเรื่องเสียหน้าของคุณ (หรือของเพื่อน) แล้วรับคลิปการ์ตูน 'คู่มือกู้หน้า' ส่วนตัว 1 ชิ้น เป็นของขวัญวันเกิด หรือคลิปเปิดงานเลี้ยงปีใหม่บริษัทจากมุกในออฟฟิศ เริ่ม ฿299">
 <meta property="og:title" content="คู่มือกู้หน้า ฉบับของคุณ">
 <meta property="og:description" content="ส่งเรื่องเสียหน้ามา 1 เรื่อง ได้คลิปการ์ตูนส่วนตัว 40–60 วินาที เริ่ม ฿299">
 <meta property="og:image" content="v/ton.jpg">
@@ -51,6 +51,8 @@
   <div class="samples">
     <figure><video src="v/ton.mp4" poster="v/ton.jpg" controls playsinline preload="none"></video>
       <figcaption><b>ฉบับพิเศษ สำหรับคุณต้น</b> · ตัวอย่างงานสั่งทำ (เรื่องสมมติ) ของขวัญวันเกิดจากแก๊งหมูกระทะ</figcaption></figure>
+    <figure><video src="v/office.mp4" poster="v/office.jpg" controls playsinline preload="none"></video>
+      <figcaption><b>ฉบับบริษัท ชาวสมมติการค้า</b> · ตัวอย่างคลิปเปิดงานเลี้ยงปีใหม่ (บริษัทสมมติ) จากมุกในออฟฟิศ 5 เรื่อง (ยาว 1:40 เพราะใส่ครบ 5 มุก)</figcaption></figure>
     <figure><video src="v/kru.mp4" poster="v/kru.jpg" controls playsinline preload="none"></video>
       <figcaption><b>เรียกครูว่าแม่</b> · ตอนจากเพจของเรา</figcaption></figure>
     <figure><video src="v/wed.mp4" poster="v/wed.jpg" controls playsinline preload="none"></video>
@@ -82,6 +84,12 @@
       <div>ส่งภายใน 24 ชม. · ได้ทั้ง 9:16 และ 16:9 (เปิดบนจอในงาน)</div>
       <a class="btn alt" id="pay590" href="#">สั่งแบบด่วน</a>
     </div>
+    <div class="card" style="border-color:var(--you)">
+      <div>🎉 งานเลี้ยงปีใหม่บริษัท</div>
+      <div class="price">฿1,490</div>
+      <div>คลิปเปิดงาน 60–90 วินาที "คู่มือเอาตัวรอดงานเลี้ยงปีใหม่ ฉบับบริษัทของคุณ" จากมุกในออฟฟิศที่ทีมส่งมา 3–5 เรื่อง · ได้ทั้ง 16:9 (เปิดบนจอในงาน) และ 9:16 · ส่งภายใน 3 วัน</div>
+      <a class="btn" id="pay1490" href="#">สั่งคลิปเปิดงาน</a>
+    </div>
   </div>
   <p class="note" id="paynote">จ่ายผ่าน Stripe ด้วยบัตร หรือ PromptPay (สแกน QR จากแอปธนาคาร) · รายการบนบัตรหรือใบเสร็จจะขึ้นชื่อร้านว่า FAFAN</p>
 
@@ -98,6 +106,7 @@
       <li>ต้องเป็นเรื่องของคุณเอง หรือเจ้าของเรื่องรู้และยินยอม</li>
       <li>ไม่ล้อรูปร่างหน้าตา ศาสนา สถาบัน การเมือง และไม่มีเนื้อหาทางเพศ</li>
       <li>ไม่รับเรื่องที่ตั้งใจแกล้งหรือประจานใคร ถ้าเข้าข่าย เราปฏิเสธและคืนเงินเต็มจำนวน</li>
+      <li>งานบริษัท: แซวสิ่งที่ทุกคนเจอร่วมกัน (เครื่องปริ้นท์ ไลน์กลุ่ม ห้องประชุม) ไม่แซวคนใดคนหนึ่ง ไม่แซวเงินเดือนหรือโบนัส</li>
     </ul>
   </div>
 
@@ -108,11 +117,11 @@
 </div>
 <script>
   // Stripe Payment Links go here once created. Empty = "ส่งเรื่องก่อน จ่ายทีหลัง" through the form.
-  const PAY = { p299: "https://buy.stripe.com/fZu5kCdkS52v3mxfsX4ZG00", p590: "https://buy.stripe.com/fZu28q94CbqT7CNeoT4ZG01" };
+  const PAY = { p299: "https://buy.stripe.com/fZu5kCdkS52v3mxfsX4ZG00", p590: "https://buy.stripe.com/fZu28q94CbqT7CNeoT4ZG01", p1490: "https://buy.stripe.com/4gMeVcdkS2Un7CN0y34ZG02" };
   const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSckXIKZN0xnbl-nZxvIccCqodIKqpS4eM-tkrh0eAE36nv52Q/viewform";
   const b299 = document.getElementById('pay299'), b590 = document.getElementById('pay590');
   if (PAY.p299 && PAY.p590) {
-    b299.href = PAY.p299; b590.href = PAY.p590;
+    b299.href = PAY.p299; b590.href = PAY.p590; document.getElementById('pay1490').href = PAY.p1490;
   } else {
     b299.href = FORM + "?usp=pp_url&entry.414140589=" + encodeURIComponent("จ่ายทีหลัง");
     b590.href = b299.href;

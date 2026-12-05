@@ -18,14 +18,16 @@
 <div class="wrap">
   <div style="font-size:60px">✅</div>
   <h1>ชำระเงินแล้ว ขอบคุณครับ</h1>
-  <p>ขั้นต่อไป: เล่าเรื่องในฟอร์ม (ใช้เวลา ~5 นาที) กำลังพาไปหน้าฟอร์ม…</p>
+  <p>ขั้นต่อไป: เล่าเรื่องในฟอร์ม (ใช้เวลา ~5 นาที · งานบริษัท: ใส่มุกในออฟฟิศ 3–5 เรื่องในช่องเล่าเรื่อง) กำลังพาไปหน้าฟอร์ม…</p>
   <a class="btn" id="go" href="#">ไปหน้าฟอร์มเล่าเรื่อง</a>
   <p class="note">รหัสชำระเงินของคุณใส่ในฟอร์มให้แล้ว ไม่ต้องกรอกเอง · รายการบนบัตรจะขึ้นว่า FAFAN · ถ้าปิดหน้านี้ไปก่อน ตอบกลับอีเมลใบเสร็จจาก Stripe ได้เลย</p>
 </div>
 <script>
   const q = new URLSearchParams(location.search);
-  const code = (q.get('s') || '') + (q.get('p') === '590' ? ' (ด่วน 590)' : ' (มาตรฐาน 299)');
-  const url = "https://docs.google.com/forms/d/e/1FAIpQLSckXIKZN0xnbl-nZxvIccCqodIKqpS4eM-tkrh0eAE36nv52Q/viewform?usp=pp_url&entry.414140589=" + encodeURIComponent(code);
+  const PK = { '299': ['มาตรฐาน 299', '฿299 ส่งใน 3 วัน (แนวตั้ง 9:16)'], '590': ['ด่วน 590', '฿590 ด่วน 24 ชม. (9:16 + 16:9)'], '1490': ['บริษัท 1490', '฿1,490 คลิปเปิดงานเลี้ยงปีใหม่บริษัท 60–90 วิ (16:9 + 9:16)'] };
+  const pk = PK[q.get('p')] || PK['299'];
+  const code = (q.get('s') || '') + ' (' + pk[0] + ')';
+  const url = "https://docs.google.com/forms/d/e/1FAIpQLSckXIKZN0xnbl-nZxvIccCqodIKqpS4eM-tkrh0eAE36nv52Q/viewform?usp=pp_url&entry.414140589=" + encodeURIComponent(code) + "&entry.2075935665=" + encodeURIComponent(pk[1]);
   document.getElementById('go').href = url;
   setTimeout(() => { location.href = url; }, 2500);
 </script>
