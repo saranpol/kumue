@@ -19,6 +19,9 @@
   .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; align-items:start; }
   .frame { width:100%; aspect-ratio:9/16; border:5px solid var(--ink); border-radius:18px; background:#000; display:block; overflow:hidden; }
   .frame iframe, .frame video { width:100%; height:100%; border:0; display:block; }
+  .poster { width:100%; height:100%; border:0; padding:0; cursor:pointer; background:#1d2433 center/cover no-repeat; position:relative; display:block; }
+  .poster .play { position:absolute; left:50%; top:46%; transform:translate(-50%,-50%); width:92px; height:92px; border-radius:50%; background:rgba(232,106,51,.95); color:#fff; font-size:40px; line-height:92px; text-align:center; box-shadow:0 6px 20px rgba(0,0,0,.35); }
+  .poster .hint { position:absolute; left:0; right:0; bottom:0; padding:14px 10px; background:rgba(20,24,34,.82); color:#fff; font-weight:700; font-size:17px; text-align:center; }
   .cap { font-size:15px; color:var(--soft); margin-top:6px; }
   .card { background:var(--white); border:5px solid var(--ink); border-radius:22px; padding:18px 22px; }
   .price { font-size:42px; font-weight:700; }
@@ -72,7 +75,10 @@
   const n = (q.get('n') || '').slice(0, 60);
   if (n) { const t = document.createTextNode(n); const h = document.getElementById('h'); h.textContent = 'ตัวอย่างคลิปเปิดงานเลี้ยงปีใหม่ ฉบับชาว' + (/^[A-Za-z0-9]/.test(n) ? ' ' : ''); h.appendChild(t); document.title = 'ตัวอย่าง ฉบับชาว ' + n + ' · คู่มือกู้หน้า'; }
   const box = document.getElementById('tz');
-  if (v) box.innerHTML = '<iframe src="https://drive.google.com/file/d/' + v + '/preview" allow="autoplay" allowfullscreen></iframe>';
+  if (v) {   // full-size poster first (Drive's own player letterboxes a 9:16 clip into half the card), the player on tap
+    box.innerHTML = '<button type="button" class="poster" aria-label="เล่นตัวอย่าง 10 วินาที" style="background-image:url(https://drive.google.com/thumbnail?id=' + v + '&sz=w720)"><span class="play">▶</span><span class="hint">กดดูตัวอย่าง 10 วินาที (มีเสียง)</span></button>';
+    box.querySelector('button').addEventListener('click', () => { box.innerHTML = '<iframe src="https://drive.google.com/file/d/' + v + '/preview" allow="autoplay" allowfullscreen></iframe>'; });
+  }
   else box.innerHTML = '<div style="color:#fff;padding:20px">ไม่พบตัวอย่าง ลองเปิดลิงก์จากอีเมลอีกครั้ง</div>';
 </script>
 </body>
