@@ -68,7 +68,7 @@
     </div>
   </div>
 
-  <footer>คู่มือกู้หน้า · ติดต่อ Saran Pol: ตอบกลับอีเมล หรือ saran.pol@gmail.com · <a href="../">ดูหน้าหลัก</a></footer>
+  <footer>คู่มือกู้หน้า · ติดต่อ Saran Pol: ตอบกลับอีเมล หรือ saran.pol@gmail.com · <a href="../">ดูหน้าหลัก</a><br>หน้านี้นับเฉพาะจำนวนครั้งที่เปิดและกดเล่น ไม่ใช้คุกกี้ ไม่เก็บข้อมูลส่วนตัว</footer>
 </div>
 <script>
   const q = new URLSearchParams(location.search);
@@ -76,9 +76,13 @@
   const n = (q.get('n') || '').slice(0, 60);
   if (n) { const t = document.createTextNode(n); const h = document.getElementById('h'); h.textContent = 'ตัวอย่างคลิปเปิดงานเลี้ยงปีใหม่ ฉบับชาว' + (/^[A-Za-z0-9]/.test(n) ? ' ' : ''); h.appendChild(t); document.title = 'ตัวอย่าง ฉบับชาว ' + n + ' · คู่มือกู้หน้า'; }
   const box = document.getElementById('tz');
+  // Anonymous counts per teaser (open / play / pay tap): no cookie, no personal data. Our own checks add &nc=1.
+  const hit = (e) => { try { if (!v || q.has('nc')) return; const k = 'c_' + e + v.slice(-8); if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, 1); fetch('https://abacus.jasoncameron.dev/hit/kumue-t/' + e + '-' + v.slice(-8), { keepalive: true }).catch(() => {}); } catch (_) {} };
+  hit('open');
+  document.querySelector('a.btn').addEventListener('click', () => hit('pay'));
   if (v) {   // full-size poster first (Drive's own player letterboxes a 9:16 clip into half the card), the player on tap
     box.innerHTML = '<button type="button" class="poster" aria-label="เล่นตัวอย่าง 10 วินาที" style="background-image:url(https://drive.google.com/thumbnail?id=' + v + '&sz=w720)"><span class="play">▶</span><span class="hint">กดดูตัวอย่าง 10 วินาที (มีเสียง)</span></button>';
-    box.querySelector('button').addEventListener('click', () => { box.innerHTML = '<iframe src="https://drive.google.com/file/d/' + v + '/preview" allow="autoplay" allowfullscreen></iframe><div class="again">แตะ ▶ กลางจออีกครั้งเพื่อเล่น (มีเสียง)</div>'; const g = box.querySelector('.again'); setTimeout(() => { g.style.opacity = 0; }, 7000); });   // Drive's player needs its own tap; say so
+    box.querySelector('button').addEventListener('click', () => { hit('play'); box.innerHTML = '<iframe src="https://drive.google.com/file/d/' + v + '/preview" allow="autoplay" allowfullscreen></iframe><div class="again">แตะ ▶ กลางจออีกครั้งเพื่อเล่น (มีเสียง)</div>'; const g = box.querySelector('.again'); setTimeout(() => { g.style.opacity = 0; }, 7000); });   // Drive's player needs its own tap; say so
   }
   else box.innerHTML = '<div style="color:#fff;padding:20px">ไม่พบตัวอย่าง ลองเปิดลิงก์จากอีเมลอีกครั้ง</div>';
 </script>
